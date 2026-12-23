@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هدیه ویژه ۵۰ گیگابایت</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: #080d1a;
+    color: white;
+    min-height: 100vh;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.page.active {
+    display: flex;
+}
+
+.card {
+    background: linear-gradient(145deg,#172b4b,#091323);
+    border: 1px solid #d5ad45;
+    padding: 35px 25px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+    box-shadow: 0 0 35px #d5ad3530;
+}
+
+.gift {
+    font-size: 90px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #f5ca58;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #cbd5e1;
+    line-height: 2;
+}
+
+button {
+    border: none;
+    background: linear-gradient(90deg,#d6a82f,#ffe08a);
+    color: #171717;
+    padding: 16px;
+    width: 100%;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 1px solid #64748b;
+    background: #0c1729;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+/* صفحه هکری با عکس پس زمینه */
+
+.hacker {
+    position: relative;
+    flex-direction: column;
+    text-align: center;
+
+    background:
+      linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.75)),
+      url("background.jpg.jfif");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+    width: 100%;
+}
+
+.hacker-content {
+    width: 100%;
+    max-width: 650px;
+    padding: 25px;
+    background: rgba(0,0,0,.5);
+    border: 2px solid red;
+    border-radius: 15px;
+    box-shadow: 0 0 30px red;
+}
+
+.warning {
+    color: red;
+    font-size: 24px;
+    animation: blink .6s infinite;
+}
+
+.skull {
+    font-size: 100px;
+    margin: 25px;
+    filter: drop-shadow(0 0 20px red);
+}
+
+.glitch {
+    color: red;
+    font-size: 34px;
+    text-shadow: 3px 3px black,-3px -3px red;
+    animation: shake .2s infinite;
+}
+
+#personName {
+    color: #ffcc00;
+    margin: 20px;
+    font-size: 24px;
+}
+
+.terminal {
+    color: #33fe62;
+    font-family: monospace;
+    margin: 20px 0;
+    line-height: 2;
+    font-size: 25px;
+}
+
+.progress {
+    width: 90%;
+    max-width: 350px;
+    height: 12px;
+    background: #333;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px auto;
+}
+
+#bar {
+    height: 100%;
+    width: 0;
+    background: red;
+    transition: width .5s;
+}
+
+.timer {
+    color: red;
+    font-size: 30px;
+}
+
+.safe {
+    display: none;
+    padding: 20px;
+    background: #123321;
+    color: #a5f6be;
+    border: 1px solid #22c55e;
+    border-radius: 15px;
+    margin-top: 20px;
+    line-height: 2;
+    font-size: 20px;
+}
+
+@keyframes blink {
+    50% {opacity: .2;}
+}
+
+@keyframes shake {
+    0% {transform: translateX(2px);}
+    50% {transform: translateX(-2px);}
+    100% {transform: translateX(2px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحه اول -->
+
+<section class="page active" id="giftPage">
+    <div class="card">
+        <div class="gift">🎁</div>
+        <h1>هدیه ویژه <br> ولادت امام علی(ع)</h1>
+        <h2>۵۰ گیگابایت اینترنت</h2>
+        <p>تا روز جمعه مهلت دارید</p>
+        <button onclick="showForm()">دریافت هدیه</button>
+    </div>
+</section>
+
+
+<!-- صفحه دوم -->
+
+<section class="page" id="formPage">
+    <div class="card">
+        <h1>🎁 دریافت جایزه</h1>
+        <p>اطلاعات خود را وارد کنید</p>
+
+        <input id="first" type="text" placeholder="نام">
+        <input id="last" type="text" placeholder="نام خانوادگی">
+        <input type="text" type="text" placeholder="شماره تلفن">
+
+        <button onclick="startSurprise()">ثبت و ادامه</button>
+
+        <p style="font-size:12px;margin-top:12px">
+      
+        </p>
+    </div>
+</section>
+
+
+<!-- صفحه سوم -->
+
+<section class="page hacker" id="hackerPage">
+
+    <div class="hacker-content">
+<div class="warning">⚠ SYSTEM ALERT ⚠</div>
+
+        <div class="skull">☠️</div>
+
+        <h1 class="glitch">شما هک شدید!</h1>
+
+        <h2 id="personName"></h2>
+
+        <p class="terminal" id="terminal">
+            در حال برسی حساب شما ....
+        </p>
+
+        <div class="progress">
+            <div id="bar"></div>
+        </div>
+
+        <div class="timer" id="timer">00:4</div>
+
+        <div class="safe" id="safe">
+              دو ساعت وقت داری ۵۰۰ ملیون پرداخت کنید اگه پرداخت نکردی 
+      کل عکس های شما منتشر میشه و کل حساب های شما از بین میره منتظرم
+
+        </div>
+
+        
+        <button id="restart" onclick="location.reload()"
+        style="display:none">
+            بازگشت به صفحه اول
+        </button>
+
+    </div>
+</section>
+
+
+<script>
+
+function showForm() {
+    document.getElementById("giftPage").classList.remove("active");
+    document.getElementById("formPage").classList.add("active");
+}
+
+function startSurprise() {
+
+    let first = document.getElementById("first").value.trim();
+    let last = document.getElementById("last").value.trim();
+
+    if (!first || !last) {
+        alert("لطفاً نام و نام خانوادگی را وارد کنید.");
+        return;
+    }
+
+    document.getElementById("personName").textContent =
+        first + " " + last;
+
+    document.getElementById("formPage").classList.remove("active");
+    document.getElementById("hackerPage").classList.add("active");
+
+    runSimulation();
+}
+
+function runSimulation() {
+
+    let messages = [
+        "د حال دریافت عکس های شما ....",
+        "موبایل شما کاملن هک شده ...."
+      
+    ];
+
+    let progress = 0;
+    let seconds = 4;
+    let index = 0;
+
+    let terminal = document.getElementById("terminal");
+    let bar = document.getElementById("bar");
+    let timer = document.getElementById("timer");
+
+    let msg = setInterval(() => {
+        terminal.textContent = messages[index];
+        index = (index + 1) % messages.length;
+    }, 1800);
+
+    let interval = setInterval(() => {
+
+        progress += 20;
+        seconds--;
+
+        bar.style.width = progress + "%";
+
+        timer.textContent =
+            "00:" + String(seconds).padStart(2,"0");
+
+        if (progress >= 100) {
+
+            clearInterval(interval);
+            clearInterval(msg);
+
+            terminal.textContent = "حساب شما هک شده و تحت نظر ما شد";
+
+            timer.style.display = "none";
+
+            document.getElementById("safe").style.display = "block";
+
+            document.getElementById("restart").style.display = "block";
+        }
+
+    },1000);
+}
+
+function playWarning() {
+
+    let audio = new AudioContext();
+
+    let oscillator = audio.createOscillator();
+    let gain = audio.createGain();
+
+    oscillator.type = "sawtooth";
+    oscillator.frequency.value = 180;
+
+    gain.gain.value = 0.08;
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start();
+
+    setTimeout(() => {
+        oscillator.stop();
+        audio.close();
+    },1200);
+}
+
+</script>
+
+</body>
+</html>
